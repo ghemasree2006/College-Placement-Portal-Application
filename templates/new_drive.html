@@ -1,0 +1,54 @@
+{% extends "base.html" %}
+{% block content %}
+
+<div class="row justify-content-center mt-3">
+    <div class="col-md-6">
+        <div class="d-flex justify-content-between mb-3">
+            <h5>Create a Drive</h5>
+            <a href="/company" class="btn btn-outline-secondary btn-sm">back</a>
+        </div>
+        <div class="card p-4">
+            <form method="POST" action="/company/newdrive">
+                <div class="mb-3">
+                    <label>Drive Name</label>
+                    <input type="text" name="dname" class="form-control" required>
+                </div>
+                <div class="mb-3">
+                    <label>Job Title</label>
+                    <input type="text" name="jobtitle" class="form-control" required>
+                </div>
+                <div class="mb-3">
+                    <label>Job Description</label>
+                    <textarea name="jdesc" class="form-control" rows="4"></textarea>
+                </div>
+                <div class="mb-3">
+                    <label>Eligibility Criteria</label>
+                    <input type="text" name="eligibility" class="form-control">
+                </div>
+                <div class="mb-3">
+                    <label>Application Deadline</label>
+                    <input type="date" name="lastdate" class="form-control">
+                </div>
+                <div class="mb-3">
+                    <label>Salary</label>
+                    <input type="text" name="salary" class="form-control">
+                </div>
+                <div class="mb-3">
+                    <label>Location</label>
+                    <input type="text" name="place" class="form-control">
+                </div>
+                <div class="mb-3">
+                    <label>Interview Type</label>
+                    <select name="itype" class="form-select">
+                        <option value="In-person">In-person</option>
+                        <option value="Online">Online</option>
+                        <option value="Hybrid">Hybrid</option>
+                    </select>
+                </div>
+                <button type="submit" class="btn btn-dark w-100">save</button>
+            </form>
+        </div>
+    </div>
+</div>
+
+{% endblock %}

@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+{% block content %}
+
+<div class="d-flex justify-content-between mb-3">
+    <h5>{{ drive.dname }}</h5>
+    <a href="{{ backlink }}" class="btn btn-outline-secondary btn-sm">Go Back</a>
+</div>
+
+<div class="card p-4" style="max-width:500px">
+    <div class="d-flex justify-content-between">
+        <div>
+            <p class="mb-1"><strong>Job Title</strong></p>
+            <p>{{ drive.jobtitle }}</p>
+
+            <p class="mb-1"><strong>Job Description</strong></p>
+            <p>{{ drive.jdesc }}</p>
+
+            <p class="mb-1"><strong>Eligibility</strong></p>
+            <p>{{ drive.eligibility }}</p>
+
+            <p><strong>Salary:</strong> {{ drive.salary }}</p>
+            <p><strong>Location:</strong> {{ drive.place }}</p>
+            <p><strong>Last Date:</strong> {{ drive.lastdate }}</p>
+        </div>
+        <!-- <div>
+            <div style="width:80px;height:35px;background:#ddd;border-radius:3px;text-align:center;line-height:35px;font-size:9px;color:#777;">COMPANY NAME</div>
+        </div> -->
+    </div>
+
+    {% if session.role == "student" %}
+    <hr>
+    {% if check %}
+        <p class="text-muted">you already applied for this. your status is: <strong>{{ check.result }}</strong></p>
+    {% else %}
+        <a href="/student/apply/{{ drive.id }}" class="btn btn-primary">Apply</a>
+    {% endif %}
+    {% endif %}
+
+</div>
+
+{% endblock %}

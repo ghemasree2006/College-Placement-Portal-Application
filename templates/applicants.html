@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+{% block content %}
+
+<div class="d-flex justify-content-between mb-3">
+    <h5>Update Applications for the Drive</h5>
+    <a href="/company" class="btn btn-outline-secondary btn-sm">back</a>
+</div>
+
+<p><strong>Job Title:</strong> {{ drive.jobtitle }}</p>
+
+<h6>Received Applications</h6>
+<table class="table table-bordered">
+    <thead class="table-light">
+        <tr>
+            <th>Sr No.</th>
+            <th>Student Name</th>
+            <th>Department</th>
+            <th>CGPA</th>
+            <th>Status</th>
+            <th>Action</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for p in people %}
+        <tr>
+            <td>{{ loop.index }}</td>
+            <td>{{ p.sname }}</td>
+            <td>{{ p.dept }}</td>
+            <td>{{ p.cgpa }}</td>
+            <td>{{ p.result }}</td>
+            <td>
+                <a href="/company/app/{{ p.id }}/review" class="btn btn-sm btn-outline-primary">review application</a>
+            </td>
+        </tr>
+        {% else %}
+        <tr><td colspan="6" class="text-muted">nobody applied yet</td></tr>
+        {% endfor %}
+    </tbody>
+</table>
+
+{% endblock %}

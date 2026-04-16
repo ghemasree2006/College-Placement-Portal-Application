@@ -1,0 +1,179 @@
+{% extends "base.html" %}
+{% block content %}
+
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h4>Welcome Admin</h4>
+    <!-- <form method="GET" action="/admin" class="d-flex gap-2">
+        <input type="text" name="q" class="form-control form-control-sm" placeholder="student, organizations" value="{{ q }}">
+        <button class="btn btn-dark btn-sm">search</button>
+    </form> -->
+    <!-- <form method="GET" action="/admin/search" class="d-flex gap-2">
+        <input type="text" name="q" class="form-control form-control-sm" placeholder="search student name or dept" value="{{ q }}">
+        <button class="btn btn-dark btn-sm">search</button>
+    </form> -->
+    <form method="GET" action="/admin/search" class="d-flex gap-2">
+        <input type="text" name="q" class="form-control form-control-sm" placeholder="search student or company">
+        <button class="btn btn-dark btn-sm">search</button>
+    </form>
+</div>
+<!--no.of compnies and students-->
+<div class="row mb-4">
+  <div class="col-md-3">
+    <div class="card text-center p-3">
+      <h6>Total Students</h6>
+      <h3>{{ total_students }}</h3>
+    </div>
+  </div>
+  <div class="col-md-3">
+    <div class="card text-center p-3">
+      <h6>Total Companies</h6>
+      <h3>{{ total_companies }}</h3>
+    </div>
+  </div>
+  <div class="col-md-3">
+    <div class="card text-center p-3">
+      <h6>Total Drives</h6>
+      <h3>{{ total_drives }}</h3>
+    </div>
+  </div>
+  <div class="col-md-3">
+    <div class="card text-center p-3">
+      <h6>Total Applications</h6>
+      <h3>{{ total_apps }}</h3>
+    </div>
+  </div>
+</div>
+
+<!-- all companies list -->
+<h6>Registered Companies</h6>
+<div class="mb-3">
+    {% for c in companies %}
+    <div class="d-flex justify-content-between align-items-center border p-2 mb-1 rounded">
+        <span>{{ c.cname }}</span>
+        <div>
+            {% if c.status == "blacklisted" %}
+                <span class="badge bg-dark me-2">blacklisted</span>
+                <a href="/admin/company/{{ c.id }}/approve" class="btn btn-sm btn-outline-success">unblacklist</a>
+            {% else %}
+                <a href="/admin/company/{{ c.id }}/blacklist" class="btn btn-sm btn-danger me-1">blacklist</a>
+            {% endif %}
+            <a href="/admin/company/{{ c.id }}/delete" class="btn btn-sm btn-outline-danger">delete</a>
+        </div>
+    </div>
+    {% else %}
+    <p class="text-muted">no companies yet</p>
+    {% endfor %}
+</div>
+
+<!-- all students list -->
+<h6>Registered Students</h6>
+<div class="mb-3">
+    {% for s in students %}
+    <div class="d-flex justify-content-between align-items-center border p-2 mb-1 rounded">
+        <span>{{ s.name }}
+            {% if s.is_blocked == 1 %}
+                <span class="badge bg-secondary">blocked</span>
+            {% endif %}
+        </span>
+        <div>
+            {% if s.is_blocked == 1 %}
+                <a href="/admin/student/{{ s.id }}/unblock" class="btn btn-sm btn-outline-success me-1">unblock</a>
+            {% else %}
+                <a href="/admin/student/{{ s.id }}/block" class="btn btn-sm btn-danger me-1">blacklist</a>
+            {% endif %}
+            <a href="/admin/student/{{ s.id }}/delete" class="btn btn-sm btn-outline-danger">delete</a>
+        </div>
+    </div>
+    {% else %}
+    <p class="text-muted">no students found</p>
+    {% endfor %}
+</div>
+
+<!-- companies waiting for approval -->
+<h6>Company Applications</h6>
+<div class="mb-3">
+    {% for c in waiting %}
+    <div class="d-flex justify-content-between align-items-center border p-2 mb-1 rounded">
+        <span>{{ c.cname }}</span>
+        <div>
+            <a href="/admin/company/{{ c.id }}/approve" class="btn btn-sm btn-success me-1">Approve</a>
+            <a href="/admin/company/{{ c.id }}/reject" class="btn btn-sm btn-danger">Reject</a>
+        </div>
+    </div>
+    {% else %}
+    <p class="text-muted">no pending company requests</p>
+    {% endfor %}
+</div>
+
+<!-- drives waiting for approval -->
+<h6>Pending Drive Approvals</h6>
+<div class="mb-3">
+    {% for d in pending_drives %}
+    <div class="d-flex justify-content-between align-items-center border p-2 mb-1 rounded">
+        <span>{{ d.dname }} <span class="text-muted small">({{ d.cname }})</span></span>
+        <div>
+            <a href="/admin/drive/{{ d.id }}/approve" class="btn btn-sm btn-success me-1">Approve</a>
+            <a href="/admin/drive/{{ d.id }}/reject" class="btn btn-sm btn-danger">Reject</a>
+        </div>
+    </div>
+    {% else %}
+    <p class="text-muted">no pending drives</p>
+    {% endfor %}
+</div>
+
+<!-- ongoing drives -->
+<h6>Ongoing Drives</h6>
+<table class="table table-bordered mb-3">
+    <thead class="table-light">
+        <tr>
+            <th>Sr No.</th>
+            <th>Drive Name</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for d in active_drives %}
+        <tr>
+            <td>{{ d.id }}</td>
+            <td>{{ d.dname }}</td>
+            <td>
+                <a href="/admin/drive/{{ d.id }}/view" class="btn btn-sm btn-outline-primary">view details</a>
+                <a href="/admin/drive/{{ d.id }}/done" class="btn btn-sm btn-outline-secondary">mark as complete</a>
+            </td>
+        </tr>
+        {% else %}
+        <tr><td colspan="3" class="text-muted">no active drives</td></tr>
+        {% endfor %}
+    </tbody>
+</table>
+
+<!-- student applications -->
+<h6>Student Applications</h6>
+<table class="table table-bordered">
+    <thead class="table-light">
+        <tr>
+            <th>Sr No.</th>
+            <th>Name</th>
+            <th>Drive</th>
+            <th>Company</th>
+            <th>Date</th>
+            <th>Action</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for a in all_apps %}
+        <tr>
+            <td>{{ loop.index }}</td>
+            <td>{{ a.sname }}</td>
+            <td>{{ a.dname }}</td>
+            <td>{{ a.cname }}</td>
+            <td>{{ a.applydate }}</td>
+            <td><a href="/admin/app/{{ a.id }}" class="btn btn-sm btn-outline-dark">view</a></td>
+        </tr>
+        {% else %}
+        <tr><td colspan="6" class="text-muted">no applications yet</td></tr>
+        {% endfor %}
+    </tbody>
+</table>
+
+{% endblock %}

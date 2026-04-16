@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+{% block content %}
+
+<div class="row justify-content-center mt-5">
+    <div class="col-md-4">
+        <div class="card p-4">
+            <h4>Login Form</h4>
+            <hr>
+            <form method="POST" action="/login">
+                <div class="mb-3">
+                    <label>Role</label>
+                    <select name="role" class="form-select">
+                        <option value="student">Student</option>
+                        <option value="company">Company</option>
+                        <option value="admin">Admin</option>
+                    </select>
+                </div>
+                <div class="mb-3">
+                    <label>Username</label>
+                    <input type="text" name="username" class="form-control" required>
+                </div>
+                <div class="mb-3">
+                    <label>Password</label>
+                    <input type="password" name="password" class="form-control" required>
+                </div>
+                <button type="submit" class="btn btn-dark w-100">Login</button>
+            </form>
+            <hr>
+            <p class="text-center">Do not have an account?</p>
+            <div class="d-flex gap-2">
+                <a href="/register/student" class="btn btn-outline-secondary w-100">Register as Student</a>
+                <a href="/register/company" class="btn btn-outline-secondary w-100">Register as Company</a>
+            </div>
+        </div>
+    </div>
+</div>
+
+{% endblock %}

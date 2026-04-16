@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+{% block content %}
+
+<div class="d-flex justify-content-between mb-3">
+    <h5>Student Application</h5>
+    <a href="/company/drive/{{ appdata.did }}/applicants" class="btn btn-outline-secondary btn-sm">back</a>
+</div>
+
+<div class="card p-4" style="max-width:480px">
+    <div class="d-flex justify-content-between">
+        <div>
+            <p><strong>Student Name:</strong> {{ appdata.sname }}</p>
+            <p><strong>Department:</strong> {{ appdata.dept }}</p>
+            <p><strong>Drive:</strong> {{ appdata.dname }}</p>
+            <p><strong>Job Title:</strong> {{ appdata.jobtitle }}</p>
+            <p><strong>Current Status:</strong> {{ appdata.result }}</p>
+        </div>
+        <!-- <div>
+            <div style="width:55px;height:55px;background:#eee;border-radius:50%;text-align:center;line-height:55px;font-size:22px;">👤</div>
+        </div> -->
+    </div>
+    <hr>
+    <form method="POST" action="/company/app/{{ appdata.id }}/save">
+        <label class="form-label">Update Status</label>
+        <select name="result" class="form-select mb-3">
+            <option value="applied" {% if appdata.result=="applied" %}selected{% endif %}>Applied</option>
+            <option value="shortlisted" {% if appdata.result=="shortlisted" %}selected{% endif %}>Shortlist</option>
+            <option value="waiting" {% if appdata.result=="waiting" %}selected{% endif %}>Waiting</option>
+            <option value="rejected" {% if appdata.result=="rejected" %}selected{% endif %}>Reject</option>
+            <option value="selected" {% if appdata.result=="selected" %}selected{% endif %}>Selected</option>
+        </select>
+        <button type="submit" class="btn btn-dark w-100">save</button>
+    </form>
+</div>
+
+{% endblock %}

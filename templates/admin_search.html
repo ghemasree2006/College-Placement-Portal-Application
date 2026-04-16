@@ -1,0 +1,97 @@
+
+{% extends "base.html" %}
+{% block content %}
+
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h5>Search Results for "{{ q }}"</h5>
+    <a href="/admin" class="btn btn-outline-secondary btn-sm">back to dashboard</a>
+</div>
+
+<form method="GET" action="/admin/search" class="d-flex gap-2 mb-4">
+    <input type="text" name="q" class="form-control form-control-sm" placeholder="search student or company" value="{{ q }}">
+    <button class="btn btn-dark btn-sm">search</button>
+</form>
+
+{% if not q %}
+<p class="text-muted">type a name above and click search</p>
+
+{% elif not students and not companies %}
+<p class="text-muted">no results found for "{{ q }}"</p>
+
+{% else %}
+
+    {% if students %}
+    <h6 class="mb-2">Students</h6>
+    <table class="table table-bordered mb-4">
+        <thead class="table-light">
+            <tr>
+                <th>Name</th><th>Username</th><th>Email</th>
+                <th>Phone</th><th>Department</th><th>CGPA</th>
+                <th>Status</th><th>Action</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for s in students %}
+            <tr>
+                <td>{{ s.name }}</td>
+                <td>{{ s.username }}</td>
+                <td>{{ s.email }}</td>
+                <td>{{ s.phone }}</td>
+                <td>{{ s.dept }}</td>
+                <td>{{ s.cgpa }}</td>
+                <td>
+                    {% if s.is_blocked == 1 %}
+                        <span class="badge bg-secondary">blocked</span>
+                    {% else %}
+                        <span class="badge bg-success">active</span>
+                    {% endif %}
+                </td>
+                <td>
+                    <a href="/admin/student/{{ s.id }}/edit" class="btn btn-sm btn-outline-primary">edit</a>
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+    {% endif %}
+
+    {% if companies %}
+    <h6 class="mb-2">Companies</h6>
+    <table class="table table-bordered">
+        <thead class="table-light">
+            <tr>
+                <th>Company Name</th><th>HR Name</th><th>Email</th>
+                <th>Phone</th><th>Website</th><th>Status</th><th>Action</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for c in companies %}
+            <tr>
+                <td>{{ c.cname }}</td>
+                <td>{{ c.hr }}</td>
+                <td>{{ c.email }}</td>
+                <td>{{ c.phone }}</td>
+                <td>{{ c.website }}</td>
+                <td>
+                    {% if c.status == "approved" %}
+                        <span class="badge bg-success">approved</span>
+                    {% elif c.status == "pending" %}
+                        <span class="badge bg-warning text-dark">pending</span>
+                    {% elif c.status == "blacklisted" %}
+                        <span class="badge bg-dark">blacklisted</span>
+                    {% else %}
+                        <span class="badge bg-secondary">{{ c.status }}</span>
+                    {% endif %}
+                </td>
+                <td>
+                    <a href="/admin/company/{{ c.id }}/edit" class="btn btn-sm btn-outline-primary">edit</a>
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+    {% endif %}
+
+{% endif %}
+
+{% endblock %}

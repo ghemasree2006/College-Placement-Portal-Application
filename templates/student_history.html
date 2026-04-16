@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+{% block content %}
+
+<div class="d-flex justify-content-between mb-3">
+    <h5>Student Application History</h5>
+    <a href="/student" class="btn btn-outline-secondary btn-sm">back</a>
+</div>
+
+<div class="card p-3 mb-3">
+    <p class="mb-1"><strong>Student Name:</strong> {{ me.name }}</p>
+    <p class="mb-0"><strong>Department:</strong> {{ me.dept }}</p>
+</div>
+
+<table class="table table-bordered">
+    <thead class="table-light">
+        <tr>
+            <th>Drive No.</th>
+            <th>Interview</th>
+            <th>Job Title</th>
+            <th>Results</th>
+            <th>Remarks</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for h in hist %}
+        <tr>
+            <td>{{ h.did }}</td>
+            <td>{{ h.itype }}</td>
+            <td>{{ h.jobtitle }}</td>
+            <td>{{ h.result }}</td>
+            <td>{{ h.remarks }}</td>
+        </tr>
+        {% else %}
+        <tr><td colspan="5" class="text-muted">no history yet</td></tr>
+        {% endfor %}
+    </tbody>
+</table>
+
+{% endblock %}

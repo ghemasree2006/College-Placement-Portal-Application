@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+{% block content %}
+
+<div class="row justify-content-center mt-3">
+  <div class="col-md-5">
+    <div class="d-flex justify-content-between mb-3">
+      <h5>Edit Company — {{ company.cname }}</h5>
+      <a href="/admin/search" class="btn btn-outline-secondary btn-sm">back to results</a>
+    </div>
+    <div class="card p-4">
+      <form method="POST" action="/admin/company/{{ company.id }}/edit">
+        <div class="mb-3">
+          <label>Company Name</label>
+          <input type="text" name="cname" class="form-control" value="{{ company.cname }}" required>
+        </div>
+        <div class="mb-3">
+          <label>HR Name</label>
+          <input type="text" name="hr" class="form-control" value="{{ company.hr }}">
+        </div>
+        <div class="mb-3">
+          <label>Email</label>
+          <input type="text" name="email" class="form-control" value="{{ company.email }}">
+        </div>
+        <div class="mb-3">
+          <label>Phone</label>
+          <input type="text" name="phone" class="form-control" value="{{ company.phone }}">
+        </div>
+        <div class="mb-3">
+          <label>Website</label>
+          <input type="text" name="website" class="form-control" value="{{ company.website }}">
+        </div>
+        <button type="submit" class="btn btn-dark w-100">Save Changes</button>
+      </form>
+    </div>
+  </div>
+</div>
+
+{% endblock %}

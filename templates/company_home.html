@@ -1,0 +1,65 @@
+{% extends "base.html" %}
+{% block content %}
+
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h4>Welcome {{ session.uname }}</h4>
+    <a href="/company/newdrive" class="btn btn-primary btn-sm">Create Drive</a>
+</div>
+
+<!-- upcoming drives -->
+<h6>Upcoming Drives</h6>
+<table class="table table-bordered mb-4">
+    <thead class="table-light">
+        <tr>
+            <th>Sr No.</th>
+            <th>Drive Name</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for d in upcoming %}
+        <tr>
+            <td>{{ d.id }}</td>
+            <td>
+                {{ d.dname }}
+                {% if d.status == "pending" %}
+                <span class="badge bg-warning text-dark">waiting for approval</span>
+                {% endif %}
+            </td>
+            <td>
+                <a href="/company/drive/{{ d.id }}/applicants" class="btn btn-sm btn-outline-primary">view details</a>
+                <a href="/company/drive/{{ d.id }}/close" class="btn btn-sm btn-outline-secondary">mark as complete</a>
+            </td>
+        </tr>
+        {% else %}
+        <tr><td colspan="3" class="text-muted">no upcoming drives</td></tr>
+        {% endfor %}
+    </tbody>
+</table>
+
+<!-- closed drives -->
+<h6>Closed Drives</h6>
+<table class="table table-bordered">
+    <thead class="table-light">
+        <tr>
+            <th>Sr No.</th>
+            <th>Drive Name</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for d in closed %}
+        <tr>
+            <td>{{ d.id }}</td>
+            <td>{{ d.dname }}</td>
+            <td>
+                <a href="/company/drive/{{ d.id }}/applicants" class="btn btn-sm btn-outline-secondary">update</a>
+            </td>
+        </tr>
+        {% else %}
+        <tr><td colspan="3" class="text-muted">no closed drives yet</td></tr>
+        {% endfor %}
+    </tbody>
+</table>
+
+{% endblock %}

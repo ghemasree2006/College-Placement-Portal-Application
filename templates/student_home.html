@@ -1,0 +1,46 @@
+{% extends "base.html" %}
+{% block content %}
+
+<h4 class="mb-4">Welcome {{ session.uname }}</h4>
+
+<!-- list of companies -->
+<h6>Organizations</h6>
+<div class="mb-4">
+    {% for o in orgs %}
+    <div class="d-flex justify-content-between align-items-center border p-2 mb-1 rounded">
+        <span>{{ o.cname }}</span>
+        <a href="/student/company/{{ o.id }}" class="btn btn-sm btn-outline-primary">view details</a>
+    </div>
+    {% else %}
+    <p class="text-muted">no approved companies yet</p>
+    {% endfor %}
+</div>
+
+<!-- drives student applied to -->
+<h6>Applied Drives</h6>
+<table class="table table-bordered">
+    <thead class="table-light">
+        <tr>
+            <th>Sr No.</th>
+            <th>Drive Name</th>
+            <th>Company</th>
+            <th>Date</th>
+            <th>Action</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for a in myapps %}
+        <tr>
+            <td>{{ loop.index }}</td>
+            <td>{{ a.dname }}</td>
+            <td>{{ a.cname }}</td>
+            <td>{{ a.applydate }}</td>
+            <td><a href="/student/drive/{{ a.did }}" class="btn btn-sm btn-outline-primary">view details</a></td>
+        </tr>
+        {% else %}
+        <tr><td colspan="5" class="text-muted">you havent applied to anything yet</td></tr>
+        {% endfor %}
+    </tbody>
+</table>
+
+{% endblock %}

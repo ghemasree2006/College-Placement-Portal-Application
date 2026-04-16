@@ -1,0 +1,52 @@
+{% extends "base.html" %}
+{% block content %}
+
+<div class="d-flex justify-content-between mb-3">
+    <h5>{{ company.cname }}</h5>
+    <a href="/company" class="btn btn-outline-secondary btn-sm">back</a>
+</div>
+
+<div class="card p-3 mb-4">
+    <h6>Overview</h6>
+    <p>{{ company.about or "No overview added." }}</p>
+</div>
+
+<h6>Current Drives</h6>
+<div class="mb-4">
+    {% for d in mydrives %}
+    <div class="d-flex justify-content-between align-items-center border p-2 mb-1 rounded">
+        <span>{{ d.dname }}</span>
+        <a href="/company/drive/{{ d.id }}/applicants" class="btn btn-sm btn-outline-primary">view details</a>
+    </div>
+    {% else %}
+    <p class="text-muted">no active drives</p>
+    {% endfor %}
+</div>
+
+<h6>Application History</h6>
+<table class="table table-bordered">
+    <thead class="table-light">
+        <tr>
+            <th>Drive No.</th>
+            <th>Interview</th>
+            <th>Job Title</th>
+            <th>Results</th>
+            <th>Remark</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for h in hist %}
+        <tr>
+            <td>{{ h.did }}</td>
+            <td>{{ h.itype }}</td>
+            <td>{{ h.jobtitle }}</td>
+            <td>{{ h.result }}</td>
+            <td>{{ h.remarks }}</td>
+        </tr>
+        {% else %}
+        <tr><td colspan="5" class="text-muted">no history yet</td></tr>
+        {% endfor %}
+    </tbody>
+</table>
+
+{% endblock %}
